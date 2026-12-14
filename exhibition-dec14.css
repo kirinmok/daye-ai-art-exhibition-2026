@@ -1,0 +1,24 @@
+.addendum{margin-block:clamp(2.5rem,8vw,6rem);scroll-margin-top:6rem}
+.addendum h2{margin-bottom:1.35rem}
+.addendum-layout,.refund-compare-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.25rem,5vw,4.25rem);align-items:start}
+.addendum-media,.refund-compare-grid figure{margin:0;min-width:0}
+.addendum video{display:block;width:100%;height:auto;aspect-ratio:772 / 1200;object-fit:contain;background:#101112;max-width:27rem}
+.addendum figcaption{margin-top:.55rem;color:#4b5552;font-size:.86rem}
+.addendum-note{font-size:clamp(1rem,2vw,1.2rem);line-height:1.7}
+.addendum blockquote{margin:1.1rem 0;padding:.28rem 0 .28rem 1rem;border-left:.25rem solid currentColor;font-weight:700}
+.addendum-details{padding:.8rem 0;border-top:1px solid #7c8581;margin-top:1.2rem;scroll-margin-top:6rem}
+.addendum-details summary{font-weight:700;cursor:pointer;min-height:44px;display:list-item;align-content:center}
+.addendum-details :is(p,li){line-height:1.7}
+.addendum-details a{overflow-wrap:anywhere}
+.refund-compare-grid{margin-top:1rem;gap:clamp(.75rem,4vw,2.5rem)}
+.refund-panel{position:relative;overflow:hidden;aspect-ratio:var(--crop) / 1080;background:#fff}
+.refund-panel--draft{--crop:720;--mag:266.6667%;--pos:-25.4167%}
+.refund-panel--final{--crop:724;--mag:265.1934%;--pos:-142.6796%}
+.refund-panel img{position:absolute;top:0;left:var(--pos);width:var(--mag);height:auto;max-width:none;display:block}
+@media(max-width:640px){.addendum-layout{grid-template-columns:minmax(0,1fr)}.addendum video{max-width:min(100%,22rem);margin-inline:auto}}
+@media(prefers-reduced-motion:reduce){.addendum *{scroll-behavior:auto!important}}
+
+.led-build-photo{margin:1.3rem 0;display:grid;grid-template-columns:minmax(0,8.5rem) minmax(0,1fr);gap:1rem;align-items:center}
+.led-build-photo a{display:block;font-size:.83rem;line-height:1.4}
+.led-build-photo img{display:block;width:100%;height:auto;max-height:13rem;object-fit:contain;background:#edece8;margin-bottom:.3rem}
+.led-build-photo figcaption{font-size:.94rem;line-height:1.6;margin:0}
