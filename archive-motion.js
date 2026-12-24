@@ -1,0 +1,1 @@
+(() => {for(const b of document.querySelectorAll('[data-animate][data-still]')){b.addEventListener('click',()=>{const f=b.closest('figure'),im=f&&f.querySelector('img');if(!im)return;const active=b.getAttribute('aria-pressed')==='true';im.src=active?b.dataset.still:b.dataset.animate;b.setAttribute('aria-pressed',String(!active));b.textContent=active?'播放動畫 ▶':'停止動畫 ■';});}})();

@@ -1,0 +1,7 @@
+(() => {
+const scene=document.getElementById('installation'),items=[document.getElementById('choice-left'),document.getElementById('choice-right')];let busy=false,timers=[];
+function clear(){timers.forEach(clearTimeout);timers=[];busy=false;scene.classList.remove('choosing','fall');items.forEach(a=>{a.removeAttribute('aria-disabled');a.parentElement.classList.remove('selected')})}
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+function activate(e,a){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;if(busy){e.preventDefault();return}if(matchMedia('(prefers-reduced-motion: reduce)').matches)return; e.preventDefault();busy=true;const r=a.getBoundingClientRect();scene.style.setProperty('--choice-x',((r.left+r.width/2)/innerWidth*100)+'%');scene.style.setProperty('--choice-y',((r.top+r.height/2)/innerHeight*100)+'%');items.forEach(x=>x.setAttribute('aria-disabled','true'));a.parentElement.classList.add('selected');scene.classList.add('choosing');later(()=>scene.classList.add('fall'),370);later(()=>location.assign(a.href),1020)}
+items.forEach(a=>a.addEventListener('click',e=>activate(e,a)));document.addEventListener('keydown',e=>{if(busy)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();items[e.key==='ArrowLeft'?0:1].focus()}});window.addEventListener('pageshow',e=>{if(e.persisted)clear()})
+})();

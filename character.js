@@ -1,0 +1,14 @@
+(() => {
+const sets=[[{"src": "assets/character-views/set-1-view-1.jpg", "label": "正面"}, {"src": "assets/character-views/set-1-view-2.jpg", "label": "左前側"}, {"src": "assets/character-views/set-1-view-3.jpg", "label": "背面"}, {"src": "assets/character-views/set-1-view-4.jpg", "label": "右側"}], [{"src": "assets/character-views/set-2-view-1.jpg", "label": "正面"}, {"src": "assets/character-views/set-2-view-2.jpg", "label": "側面"}, {"src": "assets/character-views/set-2-view-3.jpg", "label": "背面"}]];let set=0,index=0;let startX=0,pointer=null;
+const stage=document.getElementById('drag-stage'),im=document.getElementById('angle-image'),name=document.getElementById('angle-name'),count=document.getElementById('angle-count'),dots=document.getElementById('angle-dots'),original=document.getElementById('original-sheet'),originalLink=document.getElementById('original-link'),tabs=[...document.querySelectorAll('[data-set]')];
+function render(){const all=sets[set],v=all[index];im.src=v.src;im.alt='角色設計'+(set+1)+'，'+v.label;name.textContent=v.label;count.textContent=String(index+1).padStart(2,'0')+' / '+String(all.length).padStart(2,'0');dots.replaceChildren();all.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',a.label);b.setAttribute('aria-pressed',String(i===index));b.textContent=a.label;b.addEventListener('click',()=>{index=i;render()});dots.append(b)});tabs.forEach((t,i)=>t.setAttribute('aria-pressed',String(i===set)));const source='assets/expressions/art-'+(13+set)+'.webp';original.src=source;originalLink.href=source;original.alt='學生原始角色設計圖 '+(set+1);for(const view of all){const cache=new Image();cache.src=view.src}}
+function move(dir){index=(index+dir+sets[set].length)%sets[set].length;render()}
+tabs.forEach(t=>t.addEventListener('click',()=>{set=Number(t.dataset.set);index=0;render()}));
+document.getElementById('rotate-prev').addEventListener('click',()=>move(-1));document.getElementById('rotate-next').addEventListener('click',()=>move(1));
+stage.addEventListener('pointerdown',e=>{pointer=e.pointerId;startX=e.clientX;stage.setPointerCapture(pointer)});
+stage.addEventListener('pointermove',e=>{if(pointer!==e.pointerId)return;let dx=e.clientX-startX;if(Math.abs(dx)>58){move(dx<0?1:-1);startX=e.clientX}});
+stage.addEventListener('pointerup',e=>{if(pointer===e.pointerId){stage.releasePointerCapture(pointer);pointer=null}});
+stage.addEventListener('pointercancel',()=>pointer=null);
+stage.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}});
+render()
+})();
