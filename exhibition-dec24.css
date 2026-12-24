@@ -1,0 +1,22 @@
+/* 12/24 展品組：保持白底、統一留白、封面完整不裁切。 */
+.dec24-exhibits{margin:clamp(2rem,5vw,4.5rem) 0;padding:clamp(1.2rem,3vw,2.2rem) 0;border-top:1px solid #deded8;color:#242723}
+.dec24-exhibits h2{margin:0 0 .7rem;line-height:1.2}.dec24-exhibits .intro{color:#525850;max-width:62ch;margin:0 0 1.8rem}
+.dec24-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.5vw,1.65rem);align-items:stretch}
+.dec24-card{border:1px solid #deded8;border-radius:12px;background:#fff;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.dec24-cover{width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:#f7f7f4;margin:0;overflow:hidden;padding:12px;box-sizing:border-box}
+.dec24-cover img{max-width:100%;width:100%;height:100%;object-fit:contain;display:block}
+.dec24-type{display:grid;place-content:center;height:100%;text-align:center;color:#274235;padding:1rem;width:100%;background:#eaf3ec}
+.dec24-type strong{font-size:clamp(1.4rem,4vw,2rem);line-height:1.2;display:block}.dec24-type small{margin-top:1rem;color:#566356}
+.dec24-caption{padding:clamp(1rem,3vw,1.5rem);display:flex;flex-direction:column;flex-grow:1}
+.dec24-caption h3{font-size:clamp(1.1rem,2.4vw,1.45rem);margin:.35rem 0 .55rem;line-height:1.3;min-height:2.6em}
+.dec24-caption p{font-size:1rem;line-height:1.7;margin:0 0 .85rem}.dec24-meta{color:#626b61;font-size:.82rem;letter-spacing:.035em}
+.dec24-button{display:inline-flex;align-self:flex-start;border:1px solid #344b3d;color:#243c2f!important;background:#fff;padding:.65rem .95rem;border-radius:5px;text-decoration:none;margin-top:auto;font-weight:600}
+.dec24-button:hover{background:#edf5ee}.dec24-exhibits details{margin:.75rem 0;line-height:1.65}.dec24-exhibits details summary{cursor:pointer;font-weight:600}
+.dec24-feature{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1rem,3vw,2rem);align-items:start}.dec24-feature figure,.dec24-comparison figure{margin:0;min-width:0}
+.dec24-feature img,.dec24-comparison img{display:block;width:100%;height:auto;object-fit:contain;border-radius:7px}
+.dec24-feature figcaption,.dec24-comparison figcaption{margin:.55rem 0;color:#626b61;font-size:.9rem}
+.dec24-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0}
+.dec24-player{max-width:100%;width:100%;display:block;border-radius:7px;aspect-ratio:16/9;background:#f7f7f4;object-fit:contain}
+.dec24-audio{width:100%;margin:.5rem 0 1rem}.dec24-award{font-size:.8rem;color:#555!important;text-decoration:underline;text-underline-offset:3px;display:block;margin-top:.45rem}
+.dec24-song{max-width:340px;margin-inline:auto}.dec24-exhibits a:focus-visible,.dec24-exhibits summary:focus-visible{outline:3px solid #33774d;outline-offset:4px}
+@media(max-width:690px){.dec24-grid,.dec24-feature,.dec24-comparison{grid-template-columns:1fr}.dec24-caption h3{min-height:0}.dec24-cover{aspect-ratio:4/3}.dec24-song{max-width:260px}.dec24-exhibits{padding-block:1.5rem}}
