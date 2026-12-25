@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const key = 'before-choice.dec25.traces4';
+  const key = 'before-choice.preview5';
   let memory = [];
   const $ = s => document.querySelector(s);
   const labels = {
@@ -9,7 +9,11 @@
     toMotion:'從十字路口，走進一段動畫。',toRoad:'從動畫，回到十字路口。',
     toHand:'從一張海報，走到一個拒絕的手勢。',toTime:'從一個手勢，走回《把時間還給生活》。',
     comic:'選了漫畫。',image:'選了靜態圖像。',movie:'選了影片。',gif:'選了動態圖像。',audio:'選了歌曲。',game:'選了遊戲。',match:'選了表情配對。',
-    left:'留下文字較少的那一張。', right:'留下有標語和查證提醒的那一張。',skip:'直接看了創作者的選擇。',
+    left:'你選了文字較少的初稿。', right:'你選了有標語的初稿。',skip:'你直接看了定稿。',
+    leftRight:'第一次，你選了文字較少的那張。\n再看一眼，你改選了有標語的那張。',
+    rightLeft:'第一次，你選了有標語的那張。\n再看一眼，你改選了文字較少的那張。',
+    backLeft:'看過兩張，你又回到最初選的那張。\n那張圖上，文字少一些。',
+    backRight:'看過兩張，你又回到最初選的那張。\n那張圖上，有一句標語。',
     s42:'留下《遠離毒品與電子煙》。',s41:'留下《別鬧了》。',s40:'留下《方塊世界反毒圖卡｜沒有重來鍵》。',
     keyring:'帶走一組吊飾的設計圖。',stand:'帶走一座立牌的設計圖。',badge:'帶走一枚徽章的設計圖。'
   };
@@ -68,8 +72,17 @@
       const mode={'comic.html':'comic','#representative-anti':'image','#screening-room':'movie','#moving-image':'gif','#listening-room':'audio','#play-room':'game','expressions.html':'match'}[a.getAttribute('href').split('?')[0]];
       if(mode)set('media',mode);
     }
-    if(a.matches('[data-vote]'))set('vote',a.dataset.vote);
-    if(a.matches('#revision-retry'))set('vote');
+    if(a.matches('[data-vote]')){
+      const v=a.dataset.vote, old=read().find(row=>row[0]==='vote')?.[1];
+      // A retry alone is not a choice. Keep only the first and current directions and whether a switch occurred.
+      if(v==='skip'){ if(!old)set('vote','skip'); }
+      else if(v==='left'||v==='right'){
+        if(!old||old==='skip')set('vote',v);
+        else if(['left','leftRight','backLeft'].includes(old))
+          set('vote',v==='right'?'leftRight':old==='left'?'left':'backLeft');
+        else set('vote',v==='left'?'rightLeft':old==='right'?'right':'backRight');
+      }
+    }
     if(a.matches('#series-reset'))set('series');
     if(a.matches('[data-product]'))set('bag');
     if(a.matches('#checkout'))set('bag',...Array.from(document.querySelectorAll('[data-product][aria-pressed="true"]'),x=>x.dataset.product));

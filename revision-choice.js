@@ -1,1 +1,19 @@
-(() => {const box=document.getElementById('revision-final'),vote=document.getElementById('revision-vote'),buttons=[...document.querySelectorAll('[data-vote]')],response=document.getElementById('revision-response');if(!box||!vote||!response)return;box.hidden=true;buttons.forEach(b=>b.addEventListener('click',()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));response.textContent=b.dataset.vote==='left'?'你留下了較少文字的版本。再看創作者真正留下的作品，想想它如何讓訊息更清楚。':b.dataset.vote==='right'?'你留下了加入標語與查證提示的版本。再看看創作者最後如何調整構圖。':'你現在看見的是創作者最後提交的正方形版本。';box.hidden=false;box.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}));document.getElementById('revision-retry').addEventListener('click',()=>{box.hidden=true;buttons.forEach(x=>x.removeAttribute('aria-pressed'));vote.scrollIntoView({block:'center'});buttons[0].focus({preventScroll:true})})})();
+(() => {
+ const box=document.getElementById('revision-final'), vote=document.getElementById('revision-vote'),
+ buttons=[...document.querySelectorAll('[data-vote]')], reflect=document.getElementById('revision-reflect');
+ if(!box||!vote||!reflect)return;
+ box.hidden=true;
+ buttons.forEach(b=>b.addEventListener('click',()=>{
+   buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+   reflect.textContent=b.dataset.vote==='skip'?'再看一次。你比剛才更早發現那枚魚鉤嗎？':'剛才你記下的那個細節，還在嗎？';
+   box.hidden=false;
+   box.focus({preventScroll:true});
+   box.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ }));
+ document.getElementById('revision-retry').addEventListener('click',()=>{
+   const last=buttons.find(x=>x.getAttribute('aria-pressed')==='true');
+   box.hidden=true;buttons.forEach(x=>x.removeAttribute('aria-pressed'));
+   document.querySelector('.revision-composite').scrollIntoView({block:'start',behavior:'instant'});
+   (last?.dataset.vote==='right'?buttons[1]:buttons[0]).focus({preventScroll:true});
+ });
+})();
