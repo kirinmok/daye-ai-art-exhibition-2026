@@ -1,0 +1,1 @@
+(()=>{function openTarget(){const raw=location.hash.slice(1);if(!raw)return;let id;try{id=decodeURIComponent(raw)}catch{return}const t=document.getElementById(id);if(!t)return;for(let p=t;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;}openTarget();window.addEventListener('hashchange',openTarget);})();
