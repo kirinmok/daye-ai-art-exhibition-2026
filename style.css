@@ -367,3 +367,5 @@ body{font-size:18px;line-height:1.85}
 
 /* Preserve the semantic cadence of the final maxim on narrow screens. */
 @media(max-width:680px){.closing-maxim p{text-wrap:normal}.closing-maxim p>span{display:block;white-space:nowrap}.closing-maxim p+p{margin-top:.55em}}
+
+.ending-copy>.eyebrow{font-family:var(--sans);font-size:13px;line-height:1.6;letter-spacing:.09em;color:var(--bronze);margin-bottom:22px}
