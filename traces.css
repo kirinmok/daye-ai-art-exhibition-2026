@@ -13,7 +13,7 @@ a.other-work:focus-visible,.trace-sheet :focus-visible,.last-door summary:focus-
 .trace-inner h2{font:400 clamp(32px,4.4vw,58px)/1.45 var(--serif);letter-spacing:.055em;margin:0 0 clamp(26px,4vh,48px)}
 #trace-list{margin:0;list-style:none;padding:0;font:400 clamp(18px,1.65vw,23px)/1.8 var(--serif);letter-spacing:.025em}
 #trace-list li{margin:0 0 .56em;text-wrap:pretty}
-.trace-object{width:min(90%,155px);aspect-ratio:1;justify-self:end;margin-top:10%;border-radius:50%;background:url('assets/choice-objects.png') no-repeat;background-size:290.8% 145.4%;filter:drop-shadow(-5px 10px 6px #523e2d40);transform:rotate(-14deg)}
+.trace-object{width:min(90%,155px);aspect-ratio:1;justify-self:end;margin-top:10%;border-radius:50%;background:url('assets/thumbs/choice-objects.webp') no-repeat;background-size:290.8% 145.4%;filter:drop-shadow(-5px 10px 6px #523e2d40);transform:rotate(-14deg)}
 [data-first="coin"] .trace-object{background-position:8.8% 50%}
 [data-first="tablet"] .trace-object{background-position:89% 50%}
 [data-first=""] .trace-object{display:none}
