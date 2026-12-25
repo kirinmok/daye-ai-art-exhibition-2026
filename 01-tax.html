@@ -583,7 +583,7 @@ checkout.addEventListener('click',()=>{if(!bag.size)return;const ul=document.que
 document.dispatchEvent(new Event('zoom-ready'));
 for(const style of document.querySelectorAll('style[data-snapshot]')){
  const link=document.createElement('link');
- link.rel='stylesheet';link.href=style.dataset.snapshot+'?v=0026e76';
+ link.rel='stylesheet';link.href=style.dataset.snapshot+(style.dataset.snapshot==='style.css'?'?v=tc8':'?v=gallery6');
  link.media='print';link.fetchPriority='low';
  link.onload=()=>{link.media='all';style.remove()};
  style.after(link);
